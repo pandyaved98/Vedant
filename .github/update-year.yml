@@ -1,0 +1,33 @@
+# Keeps the copyright year in README.md current.
+# Runs at 00:00 UTC on 1 January (05:30 IST), and can be run by hand from the Actions tab.
+name: Update copyright year
+
+on:
+  schedule:
+    - cron: '0 0 1 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-year:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set the current year in README.md
+        run: |
+          YEAR=$(date -u +%Y)
+          sed -i -E "s/© [0-9]{4} Vedant Pandya/© ${YEAR} Vedant Pandya/" README.md
+
+      - name: Commit only if the year changed
+        run: |
+          if git diff --quiet; then
+            echo "Year already current; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update copyright year"
+          git push
