@@ -18,4 +18,4 @@ A single static page with no build step, served by GitHub Pages.
 ## Licence
 
 The fonts are under the SIL Open Font License; see `fonts/`.
-The page content and design are © 2026 Vedant Pandya. All rights reserved.
+The page content and design are © 2027 Vedant Pandya. All rights reserved.
