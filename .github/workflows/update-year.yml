@@ -14,7 +14,7 @@ jobs:
   update-year:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set the current year in README.md
         run: |
